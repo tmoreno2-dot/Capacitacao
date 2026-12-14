@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capacitação Externa — PROGEPE / UNILA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset suave apenas para visualização isolada */
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* Estilos 100% isolados em #unila-cap-ext para incorporação segura no Plone */
+    #unila-cap-ext {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1f2937;
+      line-height: 1.55;
+      max-width: 960px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    #unila-cap-ext *, #unila-cap-ext *::before, #unila-cap-ext *::after {
+      box-sizing: border-box;
+    }
+    #unila-cap-ext h2, #unila-cap-ext h3, #unila-cap-ext h4 {
+      color: #0b3d2e;
+      margin-top: 0;
+      line-height: 1.3;
+    }
+    #unila-cap-ext .uce-intro {
+      background: #f4f8f6;
+      border-left: 4px solid #0f5c44;
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+      color: #1f2937;
+    }
+    #unila-cap-ext .uce-card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    #unila-cap-ext .uce-step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0b3d2e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    #unila-cap-ext .uce-step-num {
+      background: #0f5c44;
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    #unila-cap-ext .uce-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    #unila-cap-ext .uce-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    #unila-cap-ext .uce-opt-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: inherit;
+      color: #1f2937;
+    }
+    #unila-cap-ext .uce-opt-btn:hover {
+      border-color: #0f5c44;
+      background: #f8fbfa;
+    }
+    #unila-cap-ext .uce-opt-btn.uce-active {
+      border-color: #0f5c44;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 2px rgba(15, 92, 68, 0.15);
+    }
+    #unila-cap-ext .uce-opt-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0b3d2e;
+    }
+    #unila-cap-ext .uce-opt-desc {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+    #unila-cap-ext .uce-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-top: 4px;
+      width: fit-content;
+    }
+    #unila-cap-ext .uce-badge-green { background: #d1fae5; color: #065f46; }
+    #unila-cap-ext .uce-badge-blue { background: #dbeafe; color: #1e40af; }
+
+    #unila-cap-ext .uce-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    #unila-cap-ext .uce-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      background: #fafafa;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    #unila-cap-ext .uce-check-label:hover {
+      background: #f0fdf4;
+      border-color: #a7f3d0;
+    }
+    #unila-cap-ext .uce-check-label input {
+      margin-top: 3px;
+      accent-color: #0f5c44;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    #unila-cap-ext .uce-date-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 0.9rem;
+    }
+    #unila-cap-ext .uce-date-box input[type="date"] {
+      padding: 7px 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #1f2937;
+      background: #ffffff;
+    }
+
+    /* Painel Dinâmico de Resultado */
+    #unila-cap-ext .uce-result {
+      display: none;
+      animation: uceFade 0.25s ease;
+    }
+    #unila-cap-ext .uce-result.uce-visible {
+      display: block;
+    }
+    @keyframes uceFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #unila-cap-ext .uce-alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    #unila-cap-ext .uce-alert-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+    #unila-cap-ext .uce-alert-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    #unila-cap-ext .uce-alert-ok {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    #unila-cap-ext .uce-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    #unila-cap-ext .uce-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.92rem;
+    }
+    #unila-cap-ext .uce-checklist li:last-child {
+      border-bottom: none;
+    }
+    #unila-cap-ext .uce-checklist input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: #0f5c44;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    #unila-cap-ext .uce-done {
+      text-decoration: line-through;
+      color: #6b7280;
+    }
+    #unila-cap-ext .uce-progress-wrap {
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    #unila-cap-ext .uce-progress-bar {
+      background: #0f5c44;
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Acordeões (Etapas) */
+    #unila-cap-ext details.uce-acc {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    #unila-cap-ext details.uce-acc summary {
+      padding: 12px 16px;
+      font-weight: 600;
+      color: #0b3d2e;
+      cursor: pointer;
+      background: #f9fafb;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    #unila-cap-ext details.uce-acc summary::-webkit-details-marker {
+      display: none;
+    }
+    #unila-cap-ext details.uce-acc summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f5c44;
+    }
+    #unila-cap-ext details.uce-acc[open] summary::after {
+      content: "−";
+    }
+    #unila-cap-ext details.uce-acc .uce-acc-body {
+      padding: 14px 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.92rem;
+    }
+
+    /* Abas de Consulta Rápida */
+    #unila-cap-ext .uce-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+    #unila-cap-ext .uce-tab-btn {
+      background: #f3f4f6;
+      border: none;
+      border-radius: 6px 6px 0 0;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #374151;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #unila-cap-ext .uce-tab-btn:hover {
+      background: #e5e7eb;
+    }
+    #unila-cap-ext .uce-tab-btn.uce-active {
+      background: #0f5c44;
+      color: #ffffff;
+    }
+    #unila-cap-ext .uce-tab-panel {
+      display: none;
+      font-size: 0.92rem;
+    }
+    #unila-cap-ext .uce-tab-panel.uce-active {
+      display: block;
+    }
+
+    #unila-cap-ext table.uce-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    #unila-cap-ext table.uce-table th,
+    #unila-cap-ext table.uce-table td {
+      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    #unila-cap-ext table.uce-table th {
+      background: #f4f8f6;
+      color: #0b3d2e;
+    }
+    #unila-cap-ext .uce-btn-action {
+      background: #0f5c44;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    #unila-cap-ext .uce-btn-action:hover {
+      background: #0b3d2e;
+    }
+    #unila-cap-ext .uce-btn-secondary {
+      background: #ffffff;
+      color: #374151;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    #unila-cap-ext .uce-btn-secondary:hover {
+      background: #f3f4f6;
+    }
+    #unila-cap-ext .uce-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    #unila-cap-ext .uce-link {
+      color: #0f5c44;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #unila-cap-ext .uce-no-print {
+        display: none !important;
+      }
+      #unila-cap-ext .uce-card {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Conteúdo principal interativo pronto para incorporação no Plone (sem cabeçalho e sem rodapé) -->
+  <div id="unila-cap-ext">
+
+    <!-- 1. Bloco introdutório: Sobre o serviço -->
+    <div class="uce-intro">
+      <strong>Sobre o serviço:</strong> A capacitação externa compreende a participação de servidores da UNILA em cursos, treinamentos, congressos, seminários, workshops, eventos e outras ações de desenvolvimento profissional promovidas por instituições externas à Universidade. Selecione abaixo as opções do seu caso para visualizar <strong>apenas as orientações, documentos e prazos aplicáveis</strong>.
+    </div>
+
+    <!-- 2. PASSO 1: MODALIDADE -->
+    <div class="uce-card uce-no-print">
+      <div class="uce-step-title">
+        <span class="uce-step-num">1</span>
+        Qual é a sua solicitação?
+      </div>
+      <div class="uce-grid-2">
+        <button type="button" class="uce-opt-btn" data-mod="sem">
+          <span class="uce-opt-title">Sem pagamento de inscrição</span>
+          <span class="uce-opt-desc">Quando não há pagamento de inscrição pela Universidade (mesmo que haja afastamento, diárias ou passagens).</span>
+          <span class="uce-badge uce-badge-blue">Fluxo de análise SECADES</span>
+        </button>
+        <button type="button" class="uce-opt-btn" data-mod="com">
+          <span class="uce-opt-title">Com pagamento de inscrição</span>
+          <span class="uce-opt-desc">Quando a Universidade precisa contratar e pagar a inscrição (independentemente da fonte orçamentária).</span>
+          <span class="uce-badge uce-badge-green">Inclui contratação pública (CCCL)</span>
+        </button>
+      </div>
+      <p style="font-size:0.84rem; color:#4b5563; margin:10px 0 0;">
+        Os dois procedimentos exigem abertura de processo no SIPAC e análise pela SECADES.
+      </p>
+    </div>
+
+    <!-- 3 e 4. PASSO 2 (Instituição) + PASSO 3 (Condições Adicionais + Calculadora de Prazo) -->
+    <div id="uce-config-extra" class="uce-card uce-no-print" style="display:none;">
+      <div class="uce-step-title">
+        <span class="uce-step-num">2</span>
+        Qual é o tipo de instituição / afastamento?
+      </div>
+      <div class="uce-grid-3" id="uce-inst-group">
+        <button type="button" class="uce-opt-btn" data-inst="publica">
+          <span class="uce-opt-title">Instituição Pública</span>
+          <span class="uce-opt-desc">Antecedência base: 30 dias</span>
+        </button>
+        <button type="button" class="uce-opt-btn" data-inst="privada">
+          <span class="uce-opt-title">Privada ou Internacional</span>
+          <span class="uce-opt-desc">Antecedência base: 40 dias</span>
+        </button>
+        <button type="button" class="uce-opt-btn" data-inst="semcusto" id="uce-btn-semcusto">
+          <span class="uce-opt-title">Sem custos (só afastamento)</span>
+          <span class="uce-opt-desc">Antecedência base: 10 dias</span>
+        </button>
+      </div>
+
+      <div class="uce-step-title" style="margin-top:20px;">
+        <span class="uce-step-num">3</span>
+        Marque as situações adicionais do seu caso (opcional):
+      </div>
+      <div class="uce-checks">
+        <label class="uce-check-label">
+          <input type="checkbox" id="uce-chk-diarias" />
+          <span>Haverá concessão de <strong>diárias e/ou passagens</strong></span>
+        </label>
+        <label class="uce-check-label">
+          <input type="checkbox" id="uce-chk-renuncia" />
+          <span>Servidor vai <strong>renunciar</strong> a diárias e/ou passagens</span>
+        </label>
+        <label class="uce-check-label">
+          <input type="checkbox" id="uce-chk-terrestre" />
+          <span>Haverá <strong>passagem terrestre</strong> (reembolso)</span>
+        </label>
+        <label class="uce-check-label">
+          <input type="checkbox" id="uce-chk-visita" />
+          <span>Trata-se de <strong>visita técnica</strong></span>
+        </label>
+        <label class="uce-check-label">
+          <input type="checkbox" id="uce-chk-fora" />
+          <span>Realizada <strong>fora de Foz do Iguaçu</strong></span>
+        </label>
+        <label class="uce-check-label" id="uce-wrap-empenho" style="display:none;">
+          <input type="checkbox" id="uce-chk-empenho" />
+          <span>Inscrição custeada pela <strong>própria área demandante</strong></span>
+        </label>
+      </div>
+
+      <div class="uce-date-box">
+        <label for="uce-data-inicio"><strong>Calculadora rápida de prazo (opcional):</strong> Data de início da capacitação:</label>
+        <input type="date" id="uce-data-inicio" />
+        <span id="uce-calc-msg" style="font-weight:600;"></span>
+      </div>
+    </div>
+
+    <!-- 5. PAINEL DINÂMICO DE RESULTADO -->
+    <div id="uce-result" class="uce-result" aria-live="polite">
+      <div class="uce-card" style="border-color:#0f5c44; border-width:2px;">
+        <div class="uce-actions-bar">
+          <div>
+            <h3 id="uce-res-titulo" style="margin:0;">Seu roteiro personalizado</h3>
+            <span id="uce-res-subtitulo" style="font-size:0.86rem; color:#4b5563;"></span>
+          </div>
+          <div class="uce-no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="uce-btn-action" id="uce-btn-print">Imprimir / Salvar PDF</button>
+            <button type="button" class="uce-btn-secondary" id="uce-btn-reset">Limpar seleção</button>
+          </div>
+        </div>
+
+        <!-- Alerta de Prazo -->
+        <div id="uce-res-prazo" class="uce-alert uce-alert-info"></div>
+
+        <!-- Checklist Interativo de Documentos no SIPAC -->
+        <h4 style="margin-bottom:6px;">Documentos necessários para abertura do processo no SIPAC</h4>
+        <div style="font-size:0.84rem; color:#4b5563;">
+          Progresso do seu checklist: <strong id="uce-prog-text">0 de 0</strong>
+        </div>
+        <div class="uce-progress-wrap">
+          <div id="uce-prog-bar" class="uce-progress-bar"></div>
+        </div>
+        <ul id="uce-res-docs" class="uce-checklist"></ul>
+
+        <!-- Fluxo / Etapas -->
+        <h4 style="margin:22px 0 10px;">Passo a passo e tramitação</h4>
+        <div id="uce-res-fluxo"></div>
+
+        <!-- Prestação de Contas -->
+        <h4 style="margin:22px 0 10px;">Prestação de contas após a capacitação</h4>
+        <div id="uce-res-contas"></div>
+      </div>
+    </div>
+
+    <!-- 6. ABAS DE CONSULTA RÁPIDA -->
+    <div class="uce-card">
+      <h3 style="margin-bottom:14px;">Informações Gerais e Consulta Rápida</h3>
+      <div class="uce-tabs uce-no-print" role="tablist">
+        <button type="button" role="tab" aria-selected="true" class="uce-tab-btn uce-active" data-tab="req">Requisitos</button>
+        <button type="button" role="tab" aria-selected="false" class="uce-tab-btn" data-tab="prazos">Tabela de Prazos</button>
+        <button type="button" role="tab" aria-selected="false" class="uce-tab-btn" data-tab="dissem">Disseminação e Acompanhamento</button>
+        <button type="button" role="tab" aria-selected="false" class="uce-tab-btn" data-tab="leg">Legislação</button>
+        <button type="button" role="tab" aria-selected="false" class="uce-tab-btn" data-tab="contatos">Dúvidas e Contatos</button>
+      </div>
+
+      <div id="uce-tab-req" class="uce-tab-panel uce-active">
+        <p><strong>Quem pode solicitar?</strong> Servidores da UNILA interessados em participar de ações de capacitação externa, mediante solicitação da unidade de exercício e observância dos procedimentos institucionais aplicáveis.</p>
+        <p><strong>Requisitos obrigatórios:</strong></p>
+        <ul>
+          <li>Ser de interesse da Administração e compatível com as atividades desempenhadas pelo servidor na unidade de exercício;</li>
+          <li>Estar, prioritariamente, contemplada no Plano de Desenvolvimento de Pessoas (PDP) da UNILA;</li>
+          <li>Estar prevista no Plano de Contratações Anual (PCA), quando houver pagamento de inscrição;</li>
+          <li>Atender aos pré-requisitos e ao público-alvo definidos pela instituição promotora;</li>
+          <li>Contar com a anuência da chefia imediata e do gestor máximo da macrounidade;</li>
+          <li>Existir disponibilidade de vaga e, quando aplicável, de recursos orçamentários;</li>
+          <li><strong>Atenção:</strong> Não coincidir com períodos de férias, licença para capacitação ou outros afastamentos incompatíveis (Decreto nº 9.991/2019 e Nota Técnica nº 49.242/2021-ME).</li>
+        </ul>
+      </div>
+
+      <div id="uce-tab-prazos" class="uce-tab-panel">
+        <table class="uce-table">
+          <thead>
+            <tr>
+              <th>Tipo de solicitação</th>
+              <th>Antecedência mínima (SECADES)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Capacitação em instituição pública</td>
+              <td><strong>30 dias</strong></td>
+            </tr>
+            <tr>
+              <td>Capacitação em instituição privada ou internacional</td>
+              <td><strong>40 dias</strong></td>
+            </tr>
+            <tr>
+              <td>Capacitação sem custos para a Universidade, com afastamento do local de trabalho</td>
+              <td><strong>10 dias</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="uce-alert uce-alert-warn" style="margin-top:12px; margin-bottom:0;">
+          <strong>Pagamento de inscrição:</strong> Deve ser considerado, adicionalmente, o prazo mínimo de <strong>30 dias</strong> para os procedimentos de contratação pública pela CCCL. O prazo estimado de análise e parecer da SECADES é de até <strong>30 dias</strong>.
+        </div>
+      </div>
+
+      <div id="uce-tab-dissem" class="uce-tab-panel">
+        <p><strong>Disseminação dos conhecimentos:</strong> É responsabilidade dos servidores participantes disseminar os conhecimentos adquiridos aos demais servidores da macrounidade, setor e/ou no âmbito da UNILA, conforme os compromissos assumidos no formulário de anuência do gestor máximo da macrounidade.</p>
+        <p><strong>Como acompanhar o processo:</strong> O andamento pode ser acompanhado diretamente no <strong>SIPAC</strong>, por meio da consulta pelo número do processo administrativo.</p>
+        <p style="margin-bottom:0;"><strong>Substituição de chefia:</strong> Para que o servidor substituto receba pelos dias em que o chefe titular esteve em capacitação, é imprescindível que o processo seja analisado pela SECADES, mesmo sem custos financeiros.</p>
+      </div>
+
+      <div id="uce-tab-leg" class="uce-tab-panel">
+        <ul style="margin-bottom:0;">
+          <li>Instrução Normativa 001/2013 - PROGEPE</li>
+          <li>Instrução Normativa PROGEPE nº 01/2020</li>
+          <li>Resolução nº 010/2013 do Conselho Superior Deliberativo Pro Tempore da UNILA</li>
+          <li>Decreto nº 9.991, de 28 de agosto de 2019</li>
+          <li>Lei nº 14.133, de 1º de abril de 2021 (Nova Lei de Licitações e Contratos)</li>
+          <li>Lei nº 8.112, de 11 de dezembro de 1990</li>
+        </ul>
+      </div>
+
+      <div id="uce-tab-contatos" class="uce-tab-panel">
+        <p><strong>Procedimentos de solicitação, análise de capacitação e PDP:</strong><br />
+        Seção de Capacitação e Desenvolvimento (SECADES / PROGEPE)<br />
+        E-mail: <a class="uce-link" href="mailto:capacitacao@unila.edu.br">capacitacao@unila.edu.br</a> | Telefone: <a class="uce-link" href="tel:+554535229721">(45) 3522-9721</a></p>
+        <p style="margin-bottom:0;"><strong>Contratação pública, documentos de planejamento (ETP, TR, Riscos, Preços) e cadastro no PCA/DFD:</strong><br />
+        Coordenadoria de Compras, Contratos e Licitações (CCCL) / Seção de Inexigibilidade e Dispensa (SEIDI).<br />
+        Materiais de apoio: <a class="uce-link" href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer">Demandantes e Área Técnica (CCCL)</a> | <a class="uce-link" href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer">Plano de Contratações Anual (PCA)</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('unila-cap-ext');
+      if (!root) return;
+
+      // Centralização de links oficiais para fácil manutenção no Plone
+      var LINKS = {
+        termoRenuncia: '#LINK_TERMO_RENUNCIA',
+        formReembolso: '#LINK_FORM_REEMBOLSO',
+        acessoPGC: 'https://portal.unila.edu.br/proagi/cccl',
+        orientacoesDFD: 'https://portal.unila.edu.br/proagi/cccl',
+        comprasnet: 'https://www.gov.br/compras/pt-br'
+      };
+
+      var state = {
+        mod: null,       // 'sem' | 'com'
+        inst: 'publica', // 'publica' | 'privada' | 'semcusto'
+        diarias: false,
+        renuncia: false,
+        terrestre: false,
+        visita: false,
+        fora: false,
+        empenho: false,
+        dataInicio: ''
+      };
+
+      var modBtns = root.querySelectorAll('[data-mod]');
+      var instBtns = root.querySelectorAll('[data-inst]');
+      var configExtra = root.querySelector('#uce-config-extra');
+      var resultBox = root.querySelector('#uce-result');
+      var btnSemCusto = root.querySelector('#uce-btn-semcusto');
+      var wrapEmpenho = root.querySelector('#uce-wrap-empenho');
+
+      function setActive(list, attr, val) {
+        list.forEach(function (b) {
+          if (b.getAttribute(attr) === val) b.classList.add('uce-active');
+          else b.classList.remove('uce-active');
+        });
+      }
+
+      function linkTag(url, label) {
+        if (!url || url.indexOf('#LINK_') === 0) {
+          return '<em>(' + label + ' — disponível no SIPAC / Portal)</em>';
+        }
+        return '<a class="uce-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      }
+
+      function calcPrazoDias() {
+        var base = 30;
+        if (state.inst === 'privada') base = 40;
+        if (state.inst === 'semcusto' && state.mod === 'sem') base = 10;
+        var extra = state.mod === 'com' ? 30 : 0;
+        return { base: base, extra: extra, total: base + extra };
+      }
+
+      function updateDateCalc() {
+        var msg = root.querySelector('#uce-calc-msg');
+        if (!state.dataInicio || !state.mod) {
+          msg.innerHTML = '';
+          return;
+        }
+        var p = calcPrazoDias();
+        var parts = state.dataInicio.split('-');
+        var dtEvento = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        var dtLimite = new Date(dtEvento.getTime());
+        dtLimite.setDate(dtLimite.getDate() - p.total);
+
+        var hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        var limiteStr = dtLimite.toLocaleDateString('pt-BR');
+        if (hoje > dtLimite) {
+          msg.style.color = '#991b1b';
+          msg.innerHTML = 'Atenção: o prazo ideal era até ' + limiteStr + ' (' + p.total + ' dias antes).';
+        } else {
+          msg.style.color = '#065f46';
+          msg.innerHTML = 'Envie o processo até ' + limiteStr + ' (' + p.total + ' dias de antecedência).';
+        }
+      }
+
+      function render() {
+        if (!state.mod) {
+          configExtra.style.display = 'none';
+          resultBox.classList.remove('uce-visible');
+          return;
+        }
+
+        configExtra.style.display = 'block';
+        resultBox.classList.add('uce-visible');
+
+        // Ajustes condicionais entre COM e SEM pagamento
+        if (state.mod === 'com') {
+          btnSemCusto.style.display = 'none';
+          wrapEmpenho.style.display = 'flex';
+          if (state.inst === 'semcusto') state.inst = 'publica';
+        } else {
+          btnSemCusto.style.display = 'flex';
+          wrapEmpenho.style.display = 'none';
+        }
+        setActive(instBtns, 'data-inst', state.inst);
+
+        // Título e subtítulo do roteiro
+        var titulo = state.mod === 'com'
+          ? 'Roteiro: Capacitação Externa COM Pagamento de Inscrição'
+          : 'Roteiro: Capacitação Externa SEM Pagamento de Inscrição';
+        root.querySelector('#uce-res-titulo').textContent = titulo;
+
+        var instLabel = state.inst === 'publica'
+          ? 'Instituição Pública'
+          : (state.inst === 'privada' ? 'Instituição Privada ou Internacional' : 'Sem custos (apenas afastamento)');
+        root.querySelector('#uce-res-subtitulo').textContent = 'Enquadramento: ' + instLabel;
+
+        // Alerta de Prazo
+        var p = calcPrazoDias();
+        var prazoHtml = '<strong>Antecedência mínima recomendada: ' + p.total + ' dias</strong> antes do início da capacitação.<br>';
+        if (state.mod === 'com') {
+          prazoHtml += 'Composição: <strong>' + p.base + ' dias</strong> (análise SECADES) + <strong>30 dias adicionais</strong> (procedimentos de contratação pública pela CCCL).';
+        } else {
+          prazoHtml += 'Prazo de antecedência para análise e parecer pela SECADES (prazo estimado de atendimento: até 30 dias).';
+        }
+        root.querySelector('#uce-res-prazo').innerHTML = prazoHtml;
+
+        // Checklist de Documentos no SIPAC
+        var docs = [];
+        docs.push('<strong>Formulário de Solicitação de Capacitação Externa:</strong> preenchido e assinado por todos os citados no documento (modelo disponível no SIPAC). ' + (state.mod === 'com' ? 'Todos os participantes da mesma ação devem constar em um único formulário, indicando a Equipe de Planejamento (mín. 2 servidores) e o nº do DFD.' : ''));
+        docs.push('<strong>Formulário de Dados Pessoais:</strong> documento obrigatório de natureza restrita/sigilosa (modelo disponível no SIPAC).');
+        if (state.mod === 'com') {
+          docs.push('<strong>Material de divulgação da capacitação:</strong> folder, programação, <strong>proposta comercial</strong> ou equivalente contendo conteúdo programático, carga horária, período, instituição promotora e <strong>valores</strong>.');
+        } else {
+          docs.push('<strong>Material de divulgação da capacitação:</strong> folder, programação, conteúdo programático ou equivalente contendo período, local e carga horária.');
+        }
+        if (state.mod === 'com' && state.empenho) {
+          docs.push('<strong>Formulário de Solicitação de Empenho:</strong> obrigatório pois a área demandante será responsável pelo custeio (solicitar ao Macrogestor).');
+        }
+        if (state.renuncia) {
+          docs.push('<strong>Termo de Renúncia de Diárias e/ou Passagens:</strong> preenchido e assinado conforme modelo. ' + linkTag(LINKS.termoRenuncia, 'Acessar Termo'));
+        }
+        if (state.terrestre) {
+          docs.push('<strong>Formulário de Reembolso de Passagens Terrestres:</strong> inserir no processo tendo como assinante apenas o(a) Pró-reitor(a) de Gestão de Pessoas. ' + linkTag(LINKS.formReembolso, 'Acessar Formulário'));
+        }
+        if (state.visita) {
+          docs.push('<strong>Documentação de Visita Técnica:</strong> confirmação de recebimento da instituição a ser visitada acompanhada do respectivo plano de trabalho.');
+        }
+        if (state.diarias) {
+          docs.push('<strong>Procedimentos de Diárias e Passagens:</strong> observar as normas específicas para concessão desses benefícios (incluindo trâmite no SCDP).');
+        }
+
+        var ulDocs = root.querySelector('#uce-res-docs');
+        ulDocs.innerHTML = '';
+        docs.forEach(function (txt, idx) {
+          var li = document.createElement('li');
+          li.innerHTML = '<input type="checkbox" id="uce-doc-' + idx + '"><label for="uce-doc-' + idx + '" style="cursor:pointer;">' + txt + '</label>';
+          ulDocs.appendChild(li);
+        });
+        bindChecklistProgress();
+
+        // Fluxo / Etapas
+        var fluxoEl = root.querySelector('#uce-res-fluxo');
+        if (state.mod === 'sem') {
+          fluxoEl.innerHTML =
+            '<div class="uce-alert uce-alert-ok" style="margin-bottom:0;">' +
+            '<strong>Encaminhamento direto no SIPAC:</strong><br>' +
+            '1. Abra o processo administrativo eletrônico no SIPAC e inclua todos os documentos do checklist acima.<br>' +
+            '2. Colha as assinaturas necessárias (servidor, chefia imediata e gestor máximo da macrounidade).<br>' +
+            '3. Encaminhe o processo via SIPAC diretamente à <strong>SECADES</strong> para análise e registro.' +
+            '</div>';
+        } else {
+          fluxoEl.innerHTML =
+            '<details class="uce-acc" open>' +
+              '<summary>Etapa 1 – Documentos obrigatórios para abertura do processo</summary>' +
+              '<div class="uce-acc-body">' +
+                'Instrua o processo eletrônico no SIPAC com todos os documentos marcados no checklist acima. A ausência de documentos obrigatórios pode comprometer a análise pela SECADES.' +
+              '</div>' +
+            '</details>' +
+            '<details class="uce-acc">' +
+              '<summary>Etapa 2 – Preenchimento do formulário e Equipe de Planejamento</summary>' +
+              '<div class="uce-acc-body">' +
+                '<ul>' +
+                  '<li>Reúna todos os participantes da mesma capacitação em um <strong>único Formulário de Solicitação</strong>;</li>' +
+                  '<li>Indique a <strong>Equipe de Planejamento da Contratação</strong> (mínimo de 2 servidores, podendo ser os próprios participantes);</li>' +
+                  '<li>Informe o número do <strong>Documento de Formalização da Demanda (DFD)</strong> correspondente à contratação.</li>' +
+                '</ul>' +
+              '</div>' +
+            '</details>' +
+            '<details class="uce-acc">' +
+              '<summary>Etapa 3 – Cadastro no Plano de Contratações Anual (PCA)</summary>' +
+              '<div class="uce-acc-body">' +
+                'A área demandante deve cadastrar a demanda no módulo <strong>PGC do Comprasnet</strong> por meio do DFD. Se não estiver prevista no PCA vigente, providencie a inclusão de nova demanda.<br><br>' +
+                'Apoio: ' + linkTag(LINKS.acessoPGC, 'Solicitar acesso ao PGC') + ' | ' + linkTag(LINKS.orientacoesDFD, 'Orientações DFD') + ' | ' + linkTag(LINKS.comprasnet, 'Sistema Comprasnet') +
+              '</div>' +
+            '</details>' +
+            '<details class="uce-acc">' +
+              '<summary>Etapa 4 – Elaboração dos documentos de planejamento da contratação</summary>' +
+              '<div class="uce-acc-body">' +
+                'Podem ser elaborados <strong>enquanto a SECADES analisa o pedido</strong> e providencia a portaria da Equipe de Planejamento:' +
+                '<ul>' +
+                  '<li>Estudo Técnico Preliminar (ETP);</li>' +
+                  '<li>Termo de Referência (TR) — há modelo simplificado disponível;</li>' +
+                  '<li>Matriz de Gerenciamento de Riscos;</li>' +
+                  '<li>Pesquisa de Preços e/ou justificativa de compatibilidade dos preços.</li>' +
+                '</ul>' +
+                '<em>Dúvidas sobre esses documentos devem ser direcionadas à CCCL / SEIDI.</em>' +
+              '</div>' +
+            '</details>' +
+            '<details class="uce-acc">' +
+              '<summary>Etapa 5 – Continuidade da tramitação (SECADES &rarr; Área Demandante &rarr; CCCL)</summary>' +
+              '<div class="uce-acc-body">' +
+                'Após o parecer da SECADES e a publicação da portaria da Equipe de Planejamento, o processo retorna à área demandante para inclusão dos documentos da Etapa 4 e, em seguida, deve ser encaminhado à <strong>Coordenadoria de Compras, Contratos e Licitações (CCCL)</strong> para contratação pública da instituição promotora (Lei nº 14.133/2021).' +
+              '</div>' +
+            '</details>';
+        }
+
+        // Prestação de Contas
+        var contas = ['Certificado de participação no curso ou evento'];
+        if (state.diarias || state.fora) {
+          contas.push('Relatório de viagem');
+          contas.push('Bilhetes de embarque e desembarque (quando houver concessão de diárias/passagens)');
+          contas.push('Comprovante de pagamento de bagagem (quando aplicável)');
+        }
+        if (state.mod === 'com') {
+          contas.push('Comprovação do serviço prestado por meio da <strong>Nota Fiscal</strong>');
+        }
+        if (state.visita) {
+          contas.push('<strong>Declaração de Visita Técnica</strong>');
+        }
+
+        var contasHtml = '<p style="margin-top:0;">Prazo: até <strong>5 (cinco) dias</strong> após o término do deslocamento/ação, mediante inclusão no processo administrativo junto à <strong>SECADES/DDPP</strong>:</p><ul>';
+        contas.forEach(function (c) { contasHtml += '<li>' + c + '</li>'; });
+        contasHtml += '</ul>';
+        if (state.fora) {
+          contasHtml += '<div class="uce-alert uce-alert-warn" style="margin-bottom:0;"><strong>Evento fora de Foz do Iguaçu:</strong> Os documentos comprobatórios deverão ser inseridos também no <strong>SCDP</strong> (Sistema de Concessão de Diárias e Passagens).</div>';
+        }
+        root.querySelector('#uce-res-contas').innerHTML = contasHtml;
+
+        updateDateCalc();
+      }
+
+      function bindChecklistProgress() {
+        var boxes = root.querySelectorAll('#uce-res-docs input[type="checkbox"]');
+        var progText = root.querySelector('#uce-prog-text');
+        var progBar = root.querySelector('#uce-prog-bar');
+
+        function refresh() {
+          var total = boxes.length;
+          var done = 0;
+          boxes.forEach(function (cb) {
+            var lbl = cb.nextElementSibling;
+            if (cb.checked) {
+              done++;
+              lbl.classList.add('uce-done');
+            } else {
+              lbl.classList.remove('uce-done');
+            }
+          });
+          progText.textContent = done + ' de ' + total;
+          progBar.style.width = total ? Math.round((done / total) * 100) + '%' : '0%';
+        }
+
+        boxes.forEach(function (cb) { cb.addEventListener('change', refresh); });
+        refresh();
+      }
+
+      // Eventos dos botões
+      modBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mod = btn.getAttribute('data-mod');
+          setActive(modBtns, 'data-mod', state.mod);
+          render();
+        });
+      });
+
+      instBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.inst = btn.getAttribute('data-inst');
+          render();
+        });
+      });
+
+      var checkMap = [
+        ['#uce-chk-diarias', 'diarias'],
+        ['#uce-chk-renuncia', 'renuncia'],
+        ['#uce-chk-terrestre', 'terrestre'],
+        ['#uce-chk-visita', 'visita'],
+        ['#uce-chk-fora', 'fora'],
+        ['#uce-chk-empenho', 'empenho']
+      ];
+      checkMap.forEach(function (pair) {
+        var el = root.querySelector(pair[0]);
+        if (el) {
+          el.addEventListener('change', function () {
+            state[pair[1]] = el.checked;
+            render();
+          });
+        }
+      });
+
+      root.querySelector('#uce-data-inicio').addEventListener('change', function (e) {
+        state.dataInicio = e.target.value;
+        updateDateCalc();
+      });
+
+      root.querySelector('#uce-btn-print').addEventListener('click', function () {
+        window.print();
+      });
+
+      root.querySelector('#uce-btn-reset').addEventListener('click', function () {
+        state.mod = null;
+        state.inst = 'publica';
+        state.dataInicio = '';
+        root.querySelector('#uce-data-inicio').value = '';
+        checkMap.forEach(function (pair) {
+          state[pair[1]] = false;
+          var el = root.querySelector(pair[0]);
+          if (el) el.checked = false;
+        });
+        setActive(modBtns, 'data-mod', '');
+        render();
+      });
+
+      // Abas de consulta rápida
+      var tabBtns = root.querySelectorAll('.uce-tab-btn');
+      var tabPanels = root.querySelectorAll('.uce-tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('uce-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle('uce-active', p.id === 'uce-tab-' + target);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
