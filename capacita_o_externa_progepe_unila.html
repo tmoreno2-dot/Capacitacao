@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capacitação Externa — PROGEPE / UNILA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            unila: {
+              navy: '#0b3b60',
+              blue: '#1351b4',
+              blueLight: '#e8f0fe',
+              green: '#168821',
+              greenDark: '#007a3d',
+              greenLight: '#e6f4ea',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Estilo limpo para impressão / PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      #dynamic-panel {
+        border: 1px solid #cbd5e1 !important;
+      }
+      .accordion-content {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-unila-blue selection:text-white">
+
+  <!-- Barra Institucional Superior (Padrão UNILA / Gov.br) -->
+  <header class="bg-unila-navy text-white border-b-4 border-unila-green no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+        <div class="flex items-center gap-3">
+          <!-- Emblema SVG Institucional -->
+          <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold tracking-wider uppercase text-sky-200">UNILA • Universidade Federal da Integração Latino-Americana</p>
+            <p class="text-sm font-bold text-white">PROGEPE — Pró-Reitoria de Gestão de Pessoas</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-sky-100 border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            SECADES / DDPP
+          </span>
+          <a href="#consultas-rapidas" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition text-white font-medium">
+            Regras e Contatos
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb e Cabeçalho da Página -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Navegação estrutural" class="mb-4 no-print">
+        <ol class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-500">
+          <li><a href="#" onclick="return false;" class="hover:text-unila-blue hover:underline">Página Inicial</a></li>
+          <li aria-hidden="true" class="text-slate-400">&rsaquo;</li>
+          <li><a href="#" onclick="return false;" class="hover:text-unila-blue hover:underline">PROGEPE</a></li>
+          <li aria-hidden="true" class="text-slate-400">&rsaquo;</li>
+          <li><a href="#" onclick="return false;" class="hover:text-unila-blue hover:underline">Desenvolvimento Profissional e Pessoal</a></li>
+          <li aria-hidden="true" class="text-slate-400">&rsaquo;</li>
+          <li class="font-semibold text-unila-navy" aria-current="page">Capacitação Externa</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-unila-blueLight text-unila-blue text-xs font-semibold mb-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Guia Interativo de Solicitação
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-unila-navy tracking-tight">
+            Capacitação Externa
+          </h1>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <strong class="text-slate-800">Sobre o serviço:</strong> Compreende a participação de servidores da UNILA em cursos, treinamentos, congressos, seminários, workshops, eventos e outras ações de desenvolvimento profissional promovidas por instituições externas à Universidade.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 lg:max-w-xs w-full shrink-0 no-print">
+          <p class="text-xs font-bold uppercase tracking-wider text-unila-navy mb-1">Como usar esta página</p>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Responda aos 3 passos abaixo para visualizar <strong>apenas os documentos, prazos e etapas</strong> válidos para a sua situação específica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- SEÇÃO PRINCIPAL: GUIA INTERATIVO CASO A CASO -->
+    <section aria-labelledby="guia-titulo" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6 border-b border-slate-100">
+        <div>
+          <h2 id="guia-titulo" class="text-xl sm:text-2xl font-bold text-unila-navy">
+            Monte o seu roteiro caso a caso
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Selecione as opções abaixo para filtrar automaticamente as orientações.
+          </p>
+        </div>
+        <button type="button" id="btn-reset" class="hidden self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Limpar seleções
+        </button>
+      </div>
+
+      <!-- PASSO 1: MODALIDADE -->
+      <div class="mt-6">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-6 h-6 rounded-full bg-unila-blue text-white text-xs font-bold flex items-center justify-center">1</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Qual é a sua solicitação?</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" role="radiogroup" aria-label="Modalidade da capacitação">
+          <!-- Card Com Pagamento -->
+          <button type="button" data-modality="com_pagamento" class="modality-card group text-left p-5 rounded-xl border-2 border-slate-200 bg-white hover:border-unila-green hover:bg-emerald-50/30 transition-all focus:outline-none focus:ring-2 focus:ring-unila-green focus:ring-offset-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-unila-greenLight text-unila-greenDark flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+              </div>
+              <span class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+            <h4 class="mt-4 text-base sm:text-lg font-bold text-slate-900">Com pagamento de inscrição</h4>
+            <p class="mt-1 text-sm text-slate-600">Quando a Universidade precisa contratar e pagar a inscrição.</p>
+            <div class="mt-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-unila-greenLight text-unila-greenDark">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Inclui contratação pública - Lei 14.133/2021
+              </span>
+            </div>
+          </button>
+
+          <!-- Card Sem Pagamento -->
+          <button type="button" data-modality="sem_pagamento" class="modality-card group text-left p-5 rounded-xl border-2 border-slate-200 bg-white hover:border-unila-blue hover:bg-blue-50/30 transition-all focus:outline-none focus:ring-2 focus:ring-unila-blue focus:ring-offset-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-unila-blueLight text-unila-blue flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <span class="check-indicator w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+            <h4 class="mt-4 text-base sm:text-lg font-bold text-slate-900">Sem pagamento de inscrição</h4>
+            <p class="mt-1 text-sm text-slate-600">Quando não há pagamento de inscrição pela Universidade.</p>
+            <div class="mt-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-unila-blueLight text-unila-blue">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Fluxo de análise SECADES
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <p class="mt-3 text-xs sm:text-sm text-slate-500 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-unila-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Os dois procedimentos exigem abertura de processo no SIPAC e análise pela SECADES.
+        </p>
+      </div>
+
+      <!-- PASSO 2 E 3 (Revelados após escolher Passo 1) -->
+      <div id="steps-2-3" class="hidden mt-8 pt-6 border-t border-slate-100 space-y-8 fade-in">
+
+        <!-- PASSO 2: TIPO DE INSTITUIÇÃO / SITUAÇÃO -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-full bg-unila-blue text-white text-xs font-bold flex items-center justify-center">2</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Tipo de instituição / situação (para cálculo de prazo)</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Tipo de instituição">
+            <button type="button" data-inst="publica" class="inst-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-unila-blue transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-sm text-slate-900">Instituição Pública</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">30 dias</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Ex.: ENAP, universidades federais, escolas de governo.</p>
+            </button>
+
+            <button type="button" data-inst="privada" class="inst-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-unila-blue transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-sm text-slate-900">Privada ou Internacional</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">40 dias</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Empresas privadas, institutos particulares ou eventos no exterior.</p>
+            </button>
+
+            <button type="button" data-inst="sem_custos" id="btn-inst-sem-custos" class="inst-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-unila-blue transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-sm text-slate-900">Sem custos (apenas afastamento)</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">10 dias</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Sem custos para a UNILA, envolvendo apenas afastamento do trabalho.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSO 3: CONDIÇÕES ADICIONAIS -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-full bg-unila-blue text-white text-xs font-bold flex items-center justify-center">3</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Condições adicionais <span class="text-sm font-normal text-slate-500">(marque tudo o que se aplica ao seu caso)</span></h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" data-cond="diarias" class="cond-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:border-unila-blue transition-all">
+              <span class="chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center"></span>
+              Envolve diárias e/ou passagens
+            </button>
+
+            <button type="button" data-cond="passagem_terrestre" class="cond-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:border-unila-blue transition-all">
+              <span class="chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center"></span>
+              Passagem terrestre (reembolso)
+            </button>
+
+            <button type="button" data-cond="visita_tecnica" class="cond-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:border-unila-blue transition-all">
+              <span class="chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center"></span>
+              É uma visita técnica
+            </button>
+
+            <button type="button" data-cond="fora_foz" class="cond-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:border-unila-blue transition-all">
+              <span class="chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center"></span>
+              Realizada fora de Foz do Iguaçu
+            </button>
+
+            <button type="button" data-cond="custeio_area" id="chip-custeio-area" class="cond-chip hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:border-unila-green transition-all">
+              <span class="chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center"></span>
+              Área demandante custeará a inscrição
+            </button>
+
+            <button type="button" data-cond="online_sincrono" class="cond-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:border-unila-blue transition-all">
+              <span class="chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center"></span>
+              Formato on-line / EaD com aulas síncronas
+            </button>
+          </div>
+        </div>
+
+        <!-- CALCULADORA RÁPIDA DE DATA -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex-1">
+              <label for="start-date" class="block text-sm font-bold text-unila-navy">
+                Calculadora rápida de prazo (opcional)
+              </label>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Informe a data de início da capacitação para saber a data limite recomendada de envio no SIPAC.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="date" id="start-date" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-unila-blue" />
+            </div>
+          </div>
+          <div id="date-calc-result" class="hidden mt-4 pt-3 border-t border-slate-200 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADO INICIAL ANTES DA SELEÇÃO -->
+    <section id="empty-prompt" class="bg-blue-50/70 border border-blue-200 rounded-2xl p-6 text-center no-print">
+      <div class="w-12 h-12 mx-auto rounded-full bg-unila-blueLight text-unila-blue flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-unila-navy">Selecione uma modalidade no Passo 1 acima</h3>
+      <p class="text-sm text-slate-600 mt-1 max-w-lg mx-auto">
+        Assim que você clicar em <strong>Com pagamento de inscrição</strong> ou <strong>Sem pagamento de inscrição</strong>, exibiremos aqui o seu roteiro personalizado com prazos, checklist de documentos e etapas do fluxo.
+      </p>
+    </section>
+
+    <!-- PAINEL DINÂMICO DE ORIENTAÇÕES SOB MEDIDA -->
+    <section id="dynamic-panel" class="hidden space-y-6 fade-in" aria-live="polite">
+
+      <!-- Cabeçalho do Roteiro Gerado -->
+      <div class="bg-unila-navy text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-200">Roteiro Personalizado • PROGEPE / UNILA</p>
+          <h2 id="summary-title" class="text-xl sm:text-2xl font-bold mt-1">Orientações para o seu caso</h2>
+          <div id="summary-tags" class="flex flex-wrap gap-2 mt-3"></div>
+        </div>
+        <button type="button" onclick="window.print()" class="no-print self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-unila-navy font-semibold text-sm hover:bg-sky-50 transition shadow-sm shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Imprimir / Salvar meu roteiro
+        </button>
+      </div>
+
+      <!-- 1. CARD DE PRAZO DE ANTECEDÊNCIA -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print-break-inside">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-unila-blueLight text-unila-blue flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-unila-navy">Prazo de Antecedência para Solicitação</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Antecedência mínima para a SECADES</p>
+            <p id="deadline-secades-text" class="text-2xl font-extrabold text-unila-navy mt-1">30 dias</p>
+            <p id="deadline-secades-desc" class="text-xs text-slate-600 mt-1">Antes da data de início da capacitação.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Prazo estimado de análise (SECADES)</p>
+            <p class="text-2xl font-extrabold text-unila-blue mt-1">Até 30 dias</p>
+            <p class="text-xs text-slate-600 mt-1">Para análise da solicitação e elaboração do parecer de capacitação.</p>
+          </div>
+        </div>
+
+        <!-- Alerta extra para Com Pagamento -->
+        <div id="deadline-payment-alert" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div class="text-sm">
+            <p class="font-bold">Atenção ao prazo adicional de contratação pública:</p>
+            <p class="mt-0.5 text-amber-900">
+              Além do prazo da SECADES, considere <strong>+ 30 dias mínimos adicionais</strong> para os procedimentos de contratação pública da empresa responsável pela oferta da capacitação pela <strong>CCCL</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CHECKLIST INTERATIVO DE DOCUMENTOS -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print-break-inside">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-unila-greenLight text-unila-greenDark flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-unila-navy">Checklist de Documentos para Abertura no SIPAC</h3>
+              <p class="text-xs text-slate-500">Marque os documentos conforme você os prepara para acompanhar seu progresso.</p>
+            </div>
+          </div>
+          <div class="no-print flex items-center gap-2 shrink-0">
+            <span id="checklist-counter" class="text-xs font-bold text-unila-navy">0/0 prontos</span>
+            <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="checklist-bar" class="h-full bg-unila-green transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <ul id="checklist-items" class="space-y-2.5"></ul>
+
+        <!-- Box informativo: On-line / EaD síncrono -->
+        <div id="online-info-box" class="hidden mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 flex items-start gap-3">
+          <svg class="w-5 h-5 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <div class="text-sm">
+            <p class="font-bold">Recomendação para aulas síncronas (On-line / EaD)</p>
+            <p class="mt-0.5 text-sky-900">
+              Recomenda-se a realização em <strong>home office</strong> nos horários das aulas síncronas, mediante acordo prévio com a chefia imediata.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ETAPAS DO FLUXO -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-9 h-9 rounded-lg bg-unila-blueLight text-unila-blue flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="flow-title" class="text-lg font-bold text-unila-navy">Etapas do Fluxo</h3>
+            <p id="flow-subtitle" class="text-xs text-slate-500">Passo a passo da tramitação no SIPAC.</p>
+          </div>
+        </div>
+
+        <!-- Fluxo SEM PAGAMENTO -->
+        <div id="flow-sem-pagamento" class="hidden">
+          <ol class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200 relative">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-unila-blue text-white text-xs font-bold mb-3">1</span>
+              <h4 class="font-bold text-sm text-slate-900">Abertura no SIPAC</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Abra o processo eletrônico no SIPAC com todos os documentos obrigatórios listados no checklist acima.</p>
+            </li>
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200 relative">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-unila-blue text-white text-xs font-bold mb-3">2</span>
+              <h4 class="font-bold text-sm text-slate-900">Encaminhamento à SECADES</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Envie o processo à SECADES pelo SIPAC para análise da solicitação, registro institucional e parecer.</p>
+            </li>
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200 relative">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-unila-blue text-white text-xs font-bold mb-3">3</span>
+              <h4 class="font-bold text-sm text-slate-900">Realização da Capacitação</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Participe da ação de desenvolvimento na data prevista, guardando os comprovantes exigidos.</p>
+            </li>
+            <li class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 relative">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-unila-green text-white text-xs font-bold mb-3">4</span>
+              <h4 class="font-bold text-sm text-slate-900">Prestação de Contas</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Inclua os comprovantes no processo em até <strong>5 dias</strong> após o término do deslocamento/evento.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Fluxo COM PAGAMENTO (5 Etapas em Acordeão Interativo) -->
+        <div id="flow-com-pagamento" class="hidden space-y-3">
+          <p class="text-xs text-slate-500 mb-2 no-print">Clique em cada etapa para expandir ou recolher as instruções detalhadas.</p>
+
+          <!-- Etapa 1 -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden print-break-inside">
+            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-3 p-4 text-left bg-slate-50 hover:bg-slate-100 transition" aria-expanded="true">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-unila-green text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900">Etapa 1 – Documentos obrigatórios para abertura do processo</span>
+              </div>
+              <svg class="accordion-icon w-5 h-5 text-slate-500 transition-transform rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content p-4 bg-white text-sm text-slate-700 space-y-2 border-t border-slate-200">
+              <p>Para iniciar a análise da solicitação, o processo eletrônico no SIPAC deve ser instruído com todos os documentos marcados no checklist acima (Formulário de Solicitação, Formulário de Dados Pessoais sigiloso, Material de divulgação/proposta comercial e demais documentos condicionais).</p>
+              <p class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                Atenção: a ausência dos documentos obrigatórios poderá comprometer a análise da solicitação pela SECADES.
+              </p>
+            </div>
+          </div>
+
+          <!-- Etapa 2 -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden print-break-inside">
+            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-3 p-4 text-left bg-slate-50 hover:bg-slate-100 transition" aria-expanded="false">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-unila-green text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900">Etapa 2 – Preenchimento do formulário e planejamento da contratação</span>
+              </div>
+              <svg class="accordion-icon w-5 h-5 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content hidden p-4 bg-white text-sm text-slate-700 space-y-2 border-t border-slate-200">
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Formulário único:</strong> Todos os participantes da mesma capacitação deverão ser incluídos em um único Formulário de Solicitação.</li>
+                <li><strong>Equipe de Planejamento da Contratação:</strong> Deverá ser indicada equipe composta por, no mínimo, <strong>2 (dois) servidores</strong>. Os integrantes poderão ser os próprios servidores que participarão da capacitação.</li>
+                <li><strong>Número do DFD:</strong> Deverá ser informado o número do Documento de Formalização da Demanda (DFD) correspondente à contratação.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Etapa 3 -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden print-break-inside">
+            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-3 p-4 text-left bg-slate-50 hover:bg-slate-100 transition" aria-expanded="false">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-unila-green text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900">Etapa 3 – Cadastro da demanda no Plano de Contratações Anual (PCA)</span>
+              </div>
+              <svg class="accordion-icon w-5 h-5 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content hidden p-4 bg-white text-sm text-slate-700 space-y-3 border-t border-slate-200">
+              <p>A área demandante deverá cadastrar a demanda no módulo <strong>PGC do Comprasnet</strong>, por meio do Documento de Formalização da Demanda (DFD). Caso a contratação não esteja prevista no PCA vigente, será necessário providenciar a inclusão de uma nova demanda.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-unila-blueLight text-unila-blue text-xs font-semibold hover:bg-blue-100 transition">
+                  Solicitar acesso ao PGC &nearr;
+                </a>
+                <a href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-unila-blueLight text-unila-blue text-xs font-semibold hover:bg-blue-100 transition">
+                  Orientações para preenchimento do DFD &nearr;
+                </a>
+                <a href="https://www.gov.br/compras/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold hover:bg-slate-200 transition">
+                  Sistema Comprasnet &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Etapa 4 -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden print-break-inside">
+            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-3 p-4 text-left bg-slate-50 hover:bg-slate-100 transition" aria-expanded="false">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-unila-green text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900">Etapa 4 – Elaboração dos documentos de planejamento da contratação</span>
+              </div>
+              <svg class="accordion-icon w-5 h-5 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content hidden p-4 bg-white text-sm text-slate-700 space-y-3 border-t border-slate-200">
+              <p>Esses documentos podem ser elaborados <strong>após a abertura do processo</strong>, enquanto a SECADES analisa a solicitação e são adotadas as providências para publicação da portaria da Equipe de Planejamento da Contratação:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Estudo Técnico Preliminar (ETP)</strong>;</li>
+                <li><strong>Termo de Referência (TR)</strong> — há modelo simplificado disponível;</li>
+                <li><strong>Matriz de Gerenciamento de Riscos</strong>;</li>
+                <li><strong>Pesquisa de Preços</strong> e/ou justificativa de compatibilidade dos preços.</li>
+              </ul>
+              <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+                <strong>Dúvidas sobre estes documentos?</strong> Direcione à <strong>CCCL / SEIDI</strong>. Materiais de apoio disponíveis:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-unila-blueLight text-unila-blue text-xs font-semibold hover:bg-blue-100 transition">
+                  Demandantes e Área Técnica (CCCL) &nearr;
+                </a>
+                <a href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-unila-blueLight text-unila-blue text-xs font-semibold hover:bg-blue-100 transition">
+                  Plano de Contratações Anual (PCA) &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Etapa 5 -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden print-break-inside">
+            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-3 p-4 text-left bg-slate-50 hover:bg-slate-100 transition" aria-expanded="false">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-unila-green text-white text-xs font-bold flex items-center justify-center shrink-0">5</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900">Etapa 5 – Continuidade da tramitação (SECADES &rarr; Área Demandante &rarr; CCCL)</span>
+              </div>
+              <svg class="accordion-icon w-5 h-5 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content hidden p-4 bg-white text-sm text-slate-700 space-y-2 border-t border-slate-200">
+              <p>Após a conclusão da análise pela <strong>SECADES</strong> e a publicação da portaria de constituição da Equipe de Planejamento da Contratação, o processo retornará à <strong>área demandante</strong> para inclusão dos documentos de planejamento (ETP, TR, Matriz de Riscos e Pesquisa de Preços).</p>
+              <p>Concluída essa etapa, o processo deverá ser encaminhado à <strong>Coordenadoria de Compras, Contratos e Licitações (CCCL)</strong> para continuidade dos trâmites necessários à contratação pública da empresa responsável pela oferta da capacitação.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. PRESTAÇÃO DE CONTAS -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print-break-inside">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-unila-greenDark flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-unila-navy">Prestação de Contas após a Capacitação</h3>
+            <p class="text-xs text-slate-500">Prazo de até <strong>5 (cinco) dias</strong> após o término do deslocamento/capacitação, via inclusão no processo administrativo.</p>
+          </div>
+        </div>
+
+        <ul id="accountability-list" class="space-y-2 mt-4 text-sm text-slate-700"></ul>
+
+        <!-- Alerta SCDP (fora de Foz) -->
+        <div id="scdp-alert" class="hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-950 flex items-start gap-3">
+          <svg class="w-5 h-5 text-unila-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="text-sm">
+            <p class="font-bold">Capacitação fora de Foz do Iguaçu — Ação no SCDP:</p>
+            <p class="mt-0.5 text-blue-900">
+              Além de incluir os comprovantes no processo do SIPAC, os documentos comprobatórios também deverão ser inseridos no <strong>Sistema de Concessão de Diárias e Passagens (SCDP)</strong>, conforme os procedimentos aplicáveis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÕES DE CONSULTA RÁPIDA EM ABAS -->
+    <section id="consultas-rapidas" aria-labelledby="consultas-titulo" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
+      <div class="p-5 sm:p-6 border-b border-slate-200">
+        <h2 id="consultas-titulo" class="text-lg sm:text-xl font-bold text-unila-navy">Consultas Rápidas e Referências</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Acesse regras gerais, tabela resumida de prazos, legislação e contatos sem sair da página.</p>
+
+        <!-- Barra de Abas -->
+        <div class="flex flex-wrap gap-2 mt-4" role="tablist" aria-label="Consultas rápidas">
+          <button type="button" role="tab" aria-selected="true" data-tab="requisitos" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-unila-navy text-white">
+            Requisitos e Regras Gerais
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="prazos" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Tabela de Prazos e Acompanhamento
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="legislacao" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Legislação Aplicável
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="contatos" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Contatos e Canais de Dúvidas
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteúdo das Abas -->
+      <div class="p-5 sm:p-6">
+        <!-- Aba 1: Requisitos -->
+        <div id="tab-requisitos" class="tab-panel space-y-5">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-3">Requisitos obrigatórios para participação</h3>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Ser de interesse da Administração;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Ser compatível com as atividades desempenhadas pelo servidor na unidade de exercício;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Estar, prioritariamente, contemplada no Plano de Desenvolvimento de Pessoas (PDP) da UNILA;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Estar prevista no Plano de Contratação Anual (PCA), quando houver pagamento de inscrição;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Atender aos pré-requisitos e ao público-alvo definidos pela instituição promotora;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Contar com a anuência da chefia imediata e do gestor máximo da macrounidade;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Existir disponibilidade de vaga e, quando aplicável, de recursos orçamentários;
+              </li>
+              <li class="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-unila-green font-bold">&check;</span> Não coincidir com períodos de férias, licença para capacitação ou outros afastamentos incompatíveis (Decreto nº 9.991/2019 e Nota Técnica nº 49.242/2021-ME).
+              </li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm">
+              <h4 class="font-bold text-amber-950">Substituição de chefia</h4>
+              <p class="text-amber-900 mt-1">
+                Para que o substituto legal de cargo de chefia possa receber o pagamento de substituição durante o afastamento do titular para capacitação externa, é <strong>obrigatória a análise prévia do processo pela SECADES</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-sm">
+              <h4 class="font-bold text-unila-navy">Disseminação dos conhecimentos adquiridos</h4>
+              <p class="text-slate-700 mt-1">
+                É responsabilidade dos servidores participantes disseminar os conhecimentos adquiridos aos demais servidores da macrounidade, setor e/ou no âmbito da UNILA, conforme compromissos assumidos no formulário de anuência.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 2: Tabela de Prazos -->
+        <div id="tab-prazos" class="tab-panel hidden space-y-4">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Tipo de solicitação</th>
+                  <th class="px-4 py-3 font-bold">Antecedência mínima (SECADES)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="px-4 py-3">Capacitação em instituição pública</td>
+                  <td class="px-4 py-3 font-bold text-unila-navy">30 dias</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Capacitação em instituição privada ou internacional</td>
+                  <td class="px-4 py-3 font-bold text-unila-navy">40 dias</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Capacitação sem custos para a Universidade, envolvendo afastamento do local de trabalho</td>
+                  <td class="px-4 py-3 font-bold text-unila-navy">10 dias</td>
+                </tr>
+                <tr class="bg-amber-50/60">
+                  <td class="px-4 py-3 font-semibold text-amber-950">Adicional quando houver pagamento de inscrição (contratação pública)</td>
+                  <td class="px-4 py-3 font-bold text-amber-900">+ 30 dias mínimos adicionais</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900">Prazo estimado de atendimento</p>
+              <p class="text-slate-600 mt-1">Até <strong>30 dias</strong> para análise e parecer pela SECADES. Nos casos com pagamento de inscrição, o processo segue após isso o fluxo de contratação pública junto à CCCL.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900">Como acompanhar</p>
+              <p class="text-slate-600 mt-1">O andamento do pedido pode ser acompanhado diretamente pela <strong>consulta no SIPAC</strong>, utilizando o número do processo administrativo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 3: Legislação -->
+        <div id="tab-legislacao" class="tab-panel hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-unila-navy">IN nº 001/2013 – PROGEPE</p>
+              <p class="text-xs text-slate-600 mt-1">Normas internas sobre ações de capacitação e desenvolvimento.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-unila-navy">IN PROGEPE nº 01/2020</p>
+              <p class="text-xs text-slate-600 mt-1">Diretrizes atualizadas de gestão de pessoas e capacitação na UNILA.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-unila-navy">Resolução nº 010/2013 – CONSUN/UNILA</p>
+              <p class="text-xs text-slate-600 mt-1">Conselho Superior Deliberativo Pro Tempore da UNILA.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-unila-navy">Decreto nº 9.991/2019</p>
+              <p class="text-xs text-slate-600 mt-1">Política Nacional de Desenvolvimento de Pessoas (PNDP).</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-unila-navy">Lei nº 14.133/2021</p>
+              <p class="text-xs text-slate-600 mt-1">Nova Lei de Licitações e Contratos Administrativos.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-unila-navy">Lei nº 8.112/1990</p>
+              <p class="text-xs text-slate-600 mt-1">Regime Jurídico dos Servidores Públicos Civis da União.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 4: Contatos -->
+        <div id="tab-contatos" class="tab-panel hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl border-2 border-unila-blue/20 bg-unila-blueLight/40">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-unila-blue text-white mb-2">Capacitação e Afastamento</span>
+              <h3 class="text-base font-bold text-unila-navy">SECADES / PROGEPE</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Dúvidas sobre solicitação, análise de capacitação, PDP, afastamento do local de trabalho e prestação de contas.
+              </p>
+              <div class="mt-4 space-y-1.5 text-sm font-medium text-slate-800">
+                <p>E-mail: <a href="mailto:capacitacao@unila.edu.br" class="text-unila-blue underline">capacitacao@unila.edu.br</a></p>
+                <p>Telefone: <a href="tel:+554535229721" class="text-unila-blue underline">(45) 3522-9721</a></p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl border-2 border-unila-green/20 bg-unila-greenLight/40">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-unila-greenDark text-white mb-2">Contratação Pública</span>
+              <h3 class="text-base font-bold text-unila-navy">CCCL / SEIDI</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Dúvidas sobre procedimentos de contratação pública, cadastro de demandas no PCA/PGC, DFD, ETP, Termo de Referência (TR), Matriz de Riscos e Pesquisa de Preços.
+              </p>
+              <div class="mt-4">
+                <a href="https://portal.unila.edu.br/proagi/cccl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-unila-greenDark underline">
+                  Acessar página da CCCL / PROAGI &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="bg-unila-navy text-sky-100 mt-12 py-8 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white">Universidade Federal da Integração Latino-Americana — UNILA</p>
+        <p class="text-sky-200/80 mt-0.5">Pró-Reitoria de Gestão de Pessoas (PROGEPE) • Seção de Capacitação e Desenvolvimento (SECADES)</p>
+      </div>
+      <p class="text-sky-200/70">Foz do Iguaçu, PR — Brasil</p>
+    </div>
+  </footer>
+
+  <!-- Lógica Interativa -->
+  <script>
+    (function () {
+      const state = {
+        modality: null, // 'com_pagamento' | 'sem_pagamento'
+        institution: 'publica', // 'publica' | 'privada' | 'sem_custos'
+        conditions: new Set(),
+        checkedDocs: new Set(),
+        startDate: ''
+      };
+
+      // Elementos do DOM
+      const modalityCards = document.querySelectorAll('.modality-card');
+      const instBtns = document.querySelectorAll('.inst-btn');
+      const condChips = document.querySelectorAll('.cond-chip');
+      const btnInstSemCustos = document.getElementById('btn-inst-sem-custos');
+      const chipCusteioArea = document.getElementById('chip-custeio-area');
+      const steps23 = document.getElementById('steps-2-3');
+      const emptyPrompt = document.getElementById('empty-prompt');
+      const dynamicPanel = document.getElementById('dynamic-panel');
+      const btnReset = document.getElementById('btn-reset');
+      const startDateInput = document.getElementById('start-date');
+      const dateCalcResult = document.getElementById('date-calc-result');
+
+      // Seleção do Passo 1 (Modalidade)
+      modalityCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const val = card.dataset.modality;
+          state.modality = val;
+
+          // Se mudou para "com_pagamento", desabilita "sem_custos" e ajusta para "publica"
+          if (val === 'com_pagamento') {
+            if (state.institution === 'sem_custos') {
+              state.institution = 'publica';
+            }
+            chipCusteioArea.classList.remove('hidden');
+            btnInstSemCustos.classList.add('opacity-45', 'pointer-events-none');
+          } else {
+            state.conditions.delete('custeio_area');
+            chipCusteioArea.classList.add('hidden');
+            btnInstSemCustos.classList.remove('opacity-45', 'pointer-events-none');
+          }
+
+          steps23.classList.remove('hidden');
+          emptyPrompt.classList.add('hidden');
+          dynamicPanel.classList.remove('hidden');
+          btnReset.classList.remove('hidden');
+
+          renderAll();
+        });
+      });
+
+      // Seleção do Passo 2 (Instituição)
+      instBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.inst === 'sem_custos' && state.modality === 'com_pagamento') return;
+          state.institution = btn.dataset.inst;
+          renderAll();
+        });
+      });
+
+      // Seleção do Passo 3 (Condições Adicionais)
+      condChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cond = chip.dataset.cond;
+          if (state.conditions.has(cond)) {
+            state.conditions.delete(cond);
+          } else {
+            state.conditions.add(cond);
+          }
+          renderAll();
+        });
+      });
+
+      // Data de início (Calculadora)
+      startDateInput.addEventListener('change', (e) => {
+        state.startDate = e.target.value;
+        renderDateCalculator();
+      });
+
+      // Reset
+      btnReset.addEventListener('click', () => {
+        state.modality = null;
+        state.institution = 'publica';
+        state.conditions.clear();
+        state.checkedDocs.clear();
+        state.startDate = '';
+        startDateInput.value = '';
+        dateCalcResult.classList.add('hidden');
+        steps23.classList.add('hidden');
+        dynamicPanel.classList.add('hidden');
+        emptyPrompt.classList.remove('hidden');
+        btnReset.classList.add('hidden');
+        updateVisualControls();
+      });
+
+      // Acordeão das 5 etapas (Com pagamento)
+      document.querySelectorAll('.accordion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.accordion-icon');
+          const isOpen = !content.classList.contains('hidden');
+          content.classList.toggle('hidden', isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          icon.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+
+      // Abas de Consulta Rápida
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach(b => {
+            const active = b.dataset.tab === target;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-unila-navy text-white'
+              : 'tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+          tabPanels.forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'tab-' + target);
+          });
+        });
+      });
+
+      function getSecadesDays() {
+        if (state.institution === 'privada') return 40;
+        if (state.institution === 'sem_custos' && state.modality === 'sem_pagamento') return 10;
+        return 30;
+      }
+
+      function updateVisualControls() {
+        // Cards de modalidade
+        modalityCards.forEach(card => {
+          const isSelected = card.dataset.modality === state.modality;
+          const isGreen = card.dataset.modality === 'com_pagamento';
+          const indicator = card.querySelector('.check-indicator');
+          const checkSvg = indicator.querySelector('svg');
+
+          card.classList.remove('border-unila-green', 'bg-emerald-50/40', 'border-unila-blue', 'bg-blue-50/40', 'border-slate-200');
+          indicator.classList.remove('bg-unila-green', 'border-unila-green', 'bg-unila-blue', 'border-unila-blue', 'border-slate-300');
+
+          if (isSelected) {
+            card.classList.add(isGreen ? 'border-unila-green' : 'border-unila-blue', isGreen ? 'bg-emerald-50/40' : 'bg-blue-50/40');
+            indicator.classList.add(isGreen ? 'bg-unila-green' : 'bg-unila-blue', isGreen ? 'border-unila-green' : 'border-unila-blue');
+            checkSvg.classList.remove('hidden');
+          } else {
+            card.classList.add('border-slate-200');
+            indicator.classList.add('border-slate-300');
+            checkSvg.classList.add('hidden');
+          }
+        });
+
+        // Botões de instituição
+        instBtns.forEach(btn => {
+          const isSelected = btn.dataset.inst === state.institution;
+          btn.classList.toggle('border-unila-blue', isSelected);
+          btn.classList.toggle('bg-blue-50/50', isSelected);
+          btn.classList.toggle('border-slate-200', !isSelected);
+        });
+
+        // Chips de condições
+        condChips.forEach(chip => {
+          const active = state.conditions.has(chip.dataset.cond);
+          const box = chip.querySelector('.chip-box');
+          chip.classList.toggle('border-unila-blue', active);
+          chip.classList.toggle('bg-unila-blueLight', active);
+          chip.classList.toggle('text-unila-navy', active);
+          chip.classList.toggle('border-slate-300', !active);
+          chip.classList.toggle('bg-white', !active);
+          chip.classList.toggle('text-slate-700', !active);
+
+          if (active) {
+            box.className = 'chip-box w-4 h-4 rounded bg-unila-blue border border-unila-blue text-white flex items-center justify-center text-[10px] font-bold';
+            box.innerHTML = '&check;';
+          } else {
+            box.className = 'chip-box w-4 h-4 rounded border border-slate-400 flex items-center justify-center';
+            box.innerHTML = '';
+          }
+        });
+      }
+
+      function renderSummaryTags() {
+        const container = document.getElementById('summary-tags');
+        const tags = [];
+        tags.push(state.modality === 'com_pagamento' ? 'Com pagamento de inscrição' : 'Sem pagamento de inscrição');
+
+        const instLabels = {
+          publica: 'Instituição Pública (30d)',
+          privada: 'Privada / Internacional (40d)',
+          sem_custos: 'Sem custos / Afastamento (10d)'
+        };
+        tags.push(instLabels[state.institution]);
+
+        const condLabels = {
+          diarias: 'Diárias/Passagens',
+          passagem_terrestre: 'Passagem Terrestre',
+          visita_tecnica: 'Visita Técnica',
+          fora_foz: 'Fora de Foz do Iguaçu',
+          custeio_area: 'Custeio pela Área',
+          online_sincrono: 'On-line Síncrono'
+        };
+        state.conditions.forEach(c => {
+          if (condLabels[c]) tags.push(condLabels[c]);
+        });
+
+        container.innerHTML = tags.map(t =>
+          `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20">${t}</span>`
+        ).join('');
+      }
+
+      function renderDeadlines() {
+        const days = getSecadesDays();
+        document.getElementById('deadline-secades-text').textContent = `${days} dias`;
+        const descMap = {
+          30: 'Para capacitação em instituição pública.',
+          40: 'Para capacitação em instituição privada ou internacional.',
+          10: 'Para capacitação sem custos para a UNILA, envolvendo apenas afastamento.'
+        };
+        document.getElementById('deadline-secades-desc').textContent = descMap[days];
+
+        const paymentAlert = document.getElementById('deadline-payment-alert');
+        paymentAlert.classList.toggle('hidden', state.modality !== 'com_pagamento');
+      }
+
+      function renderDateCalculator() {
+        if (!state.startDate || !state.modality) {
+          dateCalcResult.classList.add('hidden');
+          return;
+        }
+        const secadesDays = getSecadesDays();
+        const extraDays = state.modality === 'com_pagamento' ? 30 : 0;
+        const totalDays = secadesDays + extraDays;
+
+        const [y, m, d] = state.startDate.split('-').map(Number);
+        const startObj = new Date(y, m - 1, d);
+        const limitObj = new Date(startObj);
+        limitObj.setDate(limitObj.getDate() - totalDays);
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const diffFromToday = Math.ceil((limitObj - today) / (1000 * 60 * 60 * 24));
+
+        const formattedLimit = limitObj.toLocaleDateString('pt-BR');
+        let statusHtml = '';
+
+        if (diffFromToday < 0) {
+          statusHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Prazo apertado / excedido</span>
+            <p class="mt-1.5 text-red-900">A data limite recomendada era <strong>${formattedLimit}</strong> (${totalDays} dias antes). Recomendamos abrir o processo imediatamente e consultar a SECADES.</p>`;
+        } else if (diffFromToday <= 7) {
+          statusHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">Atenção: faltam ${diffFromToday} dia(s)</span>
+            <p class="mt-1.5 text-amber-950">Envie o processo no SIPAC até <strong>${formattedLimit}</strong> (${secadesDays} dias SECADES${extraDays ? ' + 30 dias contratação' : ''}).</p>`;
+        } else {
+          statusHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Dentro do prazo</span>
+            <p class="mt-1.5 text-slate-700">Data limite recomendada para abertura e envio no SIPAC: <strong>${formattedLimit}</strong> (${secadesDays} dias SECADES${extraDays ? ' + 30 dias contratação' : ''}).</p>`;
+        }
+
+        dateCalcResult.innerHTML = statusHtml;
+        dateCalcResult.classList.remove('hidden');
+      }
+
+      function renderChecklist() {
+        const docs = [
+          {
+            id: 'form_solicitacao',
+            title: 'Formulário de Solicitação de Capacitação Externa',
+            desc: 'Disponível como modelo no SIPAC. Deve estar preenchido e assinado por todos os citados no documento (incluindo chefia imediata e gestor máximo da macrounidade).'
+          },
+          {
+            id: 'form_dados',
+            title: 'Formulário de Dados Pessoais',
+            desc: 'Documento de natureza restrita/sigilosa, conforme modelo disponível no SIPAC.'
+          },
+          {
+            id: 'material_divulgacao',
+            title: 'Material de divulgação da capacitação',
+            desc: state.modality === 'com_pagamento'
+              ? 'Folder, programação, conteúdo programático ou proposta comercial com período, local, carga horária, instituição promotora e valores.'
+              : 'Folder, programação, conteúdo programático ou documento equivalente com período, local e carga horária.'
+          }
+        ];
+
+        if (state.modality === 'com_pagamento' && state.conditions.has('custeio_area')) {
+          docs.push({
+            id: 'form_empenho',
+            title: 'Formulário de Solicitação de Empenho',
+            desc: 'Necessário quando a área demandante for responsável pelo custeio da inscrição (solicitar ao Macrogestor).'
+          });
+        }
+
+        if (state.conditions.has('diarias')) {
+          docs.push({
+            id: 'termo_renuncia',
+            title: 'Termo de Renúncia de Diárias e/ou Passagens (quando aplicável)',
+            desc: 'Além disso, observar os procedimentos específicos aplicáveis à concessão de diárias e passagens.'
+          });
+        }
+
+        if (state.conditions.has('passagem_terrestre')) {
+          docs.push({
+            id: 'form_reembolso',
+            title: 'Formulário de Reembolso de Passagens Terrestres',
+            desc: 'Atenção: este formulário terá como assinante apenas o(a) Pró-reitor(a) de Gestão de Pessoas.'
+          });
+        }
+
+        if (state.conditions.has('visita_tecnica')) {
+          docs.push({
+            id: 'visita_docs',
+            title: 'Confirmação de recebimento da instituição visitada + Plano de Trabalho',
+            desc: 'Obrigatório para solicitações de visitas técnicas.'
+          });
+        }
+
+        const listEl = document.getElementById('checklist-items');
+        listEl.innerHTML = docs.map(doc => {
+          const checked = state.checkedDocs.has(doc.id);
+          return `
+            <li class="p-3.5 rounded-xl border ${checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} transition">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" data-doc-id="${doc.id}" ${checked ? 'checked' : ''} class="doc-checkbox mt-1 w-4 h-4 rounded border-slate-300 text-unila-green focus:ring-unila-green shrink-0" />
+                <div>
+                  <span class="block text-sm font-bold ${checked ? 'line-through text-slate-500' : 'text-slate-900'}">${doc.title}</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">${doc.desc}</span>
+                </div>
+              </label>
+            </li>
+          `;
+        }).join('');
+
+        // Rebind checkboxes
+        listEl.querySelectorAll('.doc-checkbox').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.dataset.docId;
+            if (e.target.checked) state.checkedDocs.add(id);
+            else state.checkedDocs.delete(id);
+            renderChecklist();
+          });
+        });
+
+        // Progresso
+        const total = docs.length;
+        const done = docs.filter(d => state.checkedDocs.has(d.id)).length;
+        document.getElementById('checklist-counter').textContent = `${done}/${total} prontos`;
+        document.getElementById('checklist-bar').style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+
+        // Box on-line síncrono
+        document.getElementById('online-info-box').classList.toggle('hidden', !state.conditions.has('online_sincrono'));
+      }
+
+      function renderFlow() {
+        const isPaid = state.modality === 'com_pagamento';
+        document.getElementById('flow-sem-pagamento').classList.toggle('hidden', isPaid);
+        document.getElementById('flow-com-pagamento').classList.toggle('hidden', !isPaid);
+        document.getElementById('flow-title').textContent = isPaid
+          ? 'Etapas do Fluxo — Com Pagamento de Inscrição (5 Etapas)'
+          : 'Etapas do Fluxo — Sem Pagamento de Inscrição';
+      }
+
+      function renderAccountability() {
+        const items = [
+          'Certificado de participação no curso ou evento.'
+        ];
+        if (state.conditions.has('fora_foz') || state.conditions.has('diarias')) {
+          items.push('Relatório de viagem.');
+        }
+        if (state.conditions.has('diarias')) {
+          items.push('Bilhetes de embarque e desembarque e comprovante de pagamento de bagagem (quando aplicável).');
+        }
+        if (state.modality === 'com_pagamento') {
+          items.push('Comprovação do serviço prestado, por meio da Nota Fiscal.');
+        }
+        if (state.conditions.has('visita_tecnica')) {
+          items.push('Declaração de visita técnica.');
+        }
+
+        const listEl = document.getElementById('accountability-list');
+        listEl.innerHTML = items.map(item => `
+          <li class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+            <svg class="w-4 h-4 text-unila-green shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>${item}</span>
+          </li>
+        `).join('');
+
+        document.getElementById('scdp-alert').classList.toggle('hidden', !state.conditions.has('fora_foz'));
+      }
+
+      function renderAll() {
+        updateVisualControls();
+        if (!state.modality) return;
+        renderSummaryTags();
+        renderDeadlines();
+        renderDateCalculator();
+        renderChecklist();
+        renderFlow();
+        renderAccountability();
+      }
+    })();
+  </script>
+</body>
+</html>
